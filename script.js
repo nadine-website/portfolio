@@ -202,6 +202,11 @@ Visit 238 King Street, San Francisco, or text (415) 797-4006 for sales and appoi
     categories: "Identity, Editorial, Exhibition",
     description: "During my time at SFMOMA’s Design Studio, I worked on a range of projects across the museum, from exhibition signage and large-scale wall graphics to printed and digital materials. I was involved in both design and production, working with existing visual identities and adapting them to different spaces and formats, from initial layouts through final production files.",
     live: true,
+    credits: [
+      {
+        text: "Gift Membership Campaign: Design by Annika Pyo, Art Direction by Annika Pyo, Amy Yu Gray, and Nadine Macapagal, Photography by Andria Lo",
+      },
+    ],
     media: [
       { type: "image", src: "thumbnails/sfmoma_14.png", alt: "SFMOMA" },
       { type: "image", src: "thumbnails/sfmoma_5.jpg", alt: "SFMOMA" },
@@ -211,10 +216,10 @@ Visit 238 King Street, San Francisco, or text (415) 797-4006 for sales and appoi
       { type: "image", src: "thumbnails/SFMOMA_7.jpg", alt: "SFMOMA" },
       { type: "image", src: "thumbnails/sfmoma_9.jpg", alt: "SFMOMA" },
       { type: "image", src: "thumbnails/sfmoma_9.png", alt: "SFMOMA" },
-
-      { type: "video", src: "thumbnails/Archive/SFMOMA_AD.mp4", alt: "SFMOMA" },
+      { type: "video", src: "thumbnails/SFMOMA_AD.mp4", alt: "SFMOMA" },
+      { type: "image", src: "thumbnails/sfmoma_16.png", alt: "SFMOMA" },
+      { type: "image", src: "thumbnails/sfmoma_15.png", alt: "SFMOMA" },
       { type: "image", src: "thumbnails/sfmoma_11.jpg", alt: "SFMOMA" },
-
       { type: "image", src: "thumbnails/sfmoma_12.png", alt: "SFMOMA" },
 
 
@@ -580,6 +585,52 @@ function appendProjectNoteSegments(container, segments) {
   });
 }
 
+function renderProjectCredits(project) {
+  if (!project.credits || !project.credits.length) return;
+
+  const wrap = document.createElement("div");
+  wrap.className = "project-credits";
+
+  const toggle = document.createElement("button");
+  toggle.type = "button";
+  toggle.className = "project-credits__toggle";
+  toggle.setAttribute("aria-expanded", "false");
+  toggle.textContent = "Credits↓";
+
+  const body = document.createElement("div");
+  body.className = "project-credits__body";
+  body.hidden = true;
+
+  project.credits.forEach((credit) => {
+    const row = document.createElement("p");
+    row.className = "project-credits__text";
+    row.textContent =
+      credit.text ||
+      [credit.title, ...(credit.lines || [])].filter(Boolean).join(". ");
+    body.appendChild(row);
+  });
+
+  toggle.addEventListener("click", () => {
+    const open = toggle.getAttribute("aria-expanded") === "true";
+    const next = !open;
+    toggle.setAttribute("aria-expanded", String(next));
+    toggle.textContent = next ? "Credits↑" : "Credits↓";
+    if (next) {
+      body.hidden = false;
+      requestAnimationFrame(() => body.classList.add("is-open"));
+    } else {
+      body.classList.remove("is-open");
+      window.setTimeout(() => {
+        if (toggle.getAttribute("aria-expanded") !== "true") body.hidden = true;
+      }, 700);
+    }
+  });
+
+  wrap.appendChild(toggle);
+  wrap.appendChild(body);
+  projectLinks.appendChild(wrap);
+}
+
 function renderProjectLinks(project) {
   if (!projectLinks) return;
 
@@ -588,8 +639,9 @@ function renderProjectLinks(project) {
   const hasCredit = Boolean(project.credit);
   const hasLinks = Boolean(project.links && project.links.length);
   const hasNote = Boolean(project.note && project.note.length);
+  const hasCredits = Boolean(project.credits && project.credits.length);
 
-  if (!hasCredit && !hasLinks && !hasNote) {
+  if (!hasCredit && !hasLinks && !hasNote && !hasCredits) {
     projectLinks.hidden = true;
     return;
   }
@@ -615,6 +667,11 @@ function renderProjectLinks(project) {
   if (hasNote) {
     if (hasCredit || hasLinks) projectLinks.appendChild(document.createElement("br"));
     appendProjectNoteSegments(projectLinks, project.note);
+  }
+
+  if (hasCredits) {
+    if (hasCredit || hasLinks || hasNote) projectLinks.appendChild(document.createElement("br"));
+    renderProjectCredits(project);
   }
 
   projectLinks.hidden = false;
