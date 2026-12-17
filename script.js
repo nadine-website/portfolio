@@ -218,8 +218,8 @@ Visit 238 King Street, San Francisco, or text (415) 797-4006 for sales and appoi
       { type: "image", src: "thumbnails/sfmoma_9.jpg", alt: "SFMOMA" },
       { type: "image", src: "thumbnails/sfmoma_9.png", alt: "SFMOMA" },
       { type: "video", src: "thumbnails/SFMOMA_AD.mp4", alt: "SFMOMA" },
-      { type: "image", src: "thumbnails/sfmoma_16.png", alt: "SFMOMA" },
-      { type: "image", src: "thumbnails/sfmoma_15.png", alt: "SFMOMA" },
+      { type: "image", src: "thumbnails/SFMOMA_16.png", alt: "SFMOMA" },
+      { type: "image", src: "thumbnails/SFMOMA_15.png", alt: "SFMOMA" },
       { type: "image", src: "thumbnails/sfmoma_11.jpg", alt: "SFMOMA" },
       { type: "image", src: "thumbnails/sfmoma_12.png", alt: "SFMOMA" },
 
