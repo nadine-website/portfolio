@@ -882,7 +882,14 @@ function openProject(projectId, { fromHistory = false } = {}) {
   projectPanel.setAttribute("aria-hidden", "false");
 
   if (projectTitle) projectTitle.textContent = project.title;
-  if (projectCategories) projectCategories.textContent = project.categories;
+  if (projectCategories) {
+    // Prefer homepage card tags so project pages stay in sync with the index
+    const cardTags = document
+      .querySelector(`.project-card[data-project="${projectId}"] .card-subtitle`)
+      ?.textContent?.replace(/\s+/g, " ")
+      .trim();
+    projectCategories.textContent = cardTags || project.categories || "";
+  }
   if (projectDesc) projectDesc.textContent = project.description;
   renderProjectLinks(project);
   renderProjectMedia(project, projectId);
